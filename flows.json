@@ -1,0 +1,286 @@
+[
+    {
+        "id": "695fe702c4a0d0d1",
+        "type": "tab",
+        "label": "Fluxo 1",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "3749273bd7dd66e6",
+        "type": "mqtt in",
+        "z": "695fe702c4a0d0d1",
+        "name": "",
+        "topic": "casa/+/temp",
+        "qos": "2",
+        "datatype": "auto-detect",
+        "broker": "16dce55806cf36d8",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 210,
+        "y": 120,
+        "wires": [
+            [
+                "fda3655fb32022dd"
+            ]
+        ]
+    },
+    {
+        "id": "fda3655fb32022dd",
+        "type": "switch",
+        "z": "695fe702c4a0d0d1",
+        "name": "",
+        "property": "topic",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "eq",
+                "v": "casa/sala/temp",
+                "vt": "str"
+            },
+            {
+                "t": "eq",
+                "v": "casa/quarto/temp",
+                "vt": "str"
+            }
+        ],
+        "checkall": "true",
+        "repair": false,
+        "outputs": 2,
+        "x": 390,
+        "y": 120,
+        "wires": [
+            [
+                "b8d4332741d0bde0"
+            ],
+            [
+                "23efa7781629b7ba"
+            ]
+        ]
+    },
+    {
+        "id": "23efa7781629b7ba",
+        "type": "ui_gauge",
+        "z": "695fe702c4a0d0d1",
+        "name": "",
+        "group": "4be450debc87b2f8",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "gtype": "gage",
+        "title": "Quarto",
+        "label": "units",
+        "format": "{{value}}",
+        "min": 0,
+        "max": 10,
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "seg1": "",
+        "seg2": "",
+        "diff": false,
+        "className": "",
+        "x": 600,
+        "y": 160,
+        "wires": []
+    },
+    {
+        "id": "b8d4332741d0bde0",
+        "type": "ui_gauge",
+        "z": "695fe702c4a0d0d1",
+        "name": "",
+        "group": "4be450debc87b2f8",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "gtype": "gage",
+        "title": "Sala",
+        "label": "units",
+        "format": "{{value}}",
+        "min": 0,
+        "max": 10,
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "seg1": "",
+        "seg2": "",
+        "diff": false,
+        "className": "",
+        "x": 570,
+        "y": 80,
+        "wires": []
+    },
+    {
+        "id": "4c5b0871c42a632a",
+        "type": "ui_button",
+        "z": "695fe702c4a0d0d1",
+        "name": "",
+        "group": "4be450debc87b2f8",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "label": "Ligar Luz Sala",
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "payload": "ON",
+        "payloadType": "str",
+        "topic": "topic",
+        "topicType": "msg",
+        "x": 300,
+        "y": 220,
+        "wires": [
+            [
+                "b32b34cbdf225380"
+            ]
+        ]
+    },
+    {
+        "id": "b32b34cbdf225380",
+        "type": "mqtt out",
+        "z": "695fe702c4a0d0d1",
+        "name": "",
+        "topic": "casa/sala/luz",
+        "qos": "1",
+        "retain": "true",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "16dce55806cf36d8",
+        "x": 490,
+        "y": 240,
+        "wires": []
+    },
+    {
+        "id": "ebd93b9c5fe079c6",
+        "type": "mqtt in",
+        "z": "695fe702c4a0d0d1",
+        "name": "",
+        "topic": "casa/sala/luz",
+        "qos": "2",
+        "datatype": "auto-detect",
+        "broker": "16dce55806cf36d8",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 210,
+        "y": 320,
+        "wires": [
+            [
+                "ceaa5820ce34ebd1"
+            ]
+        ]
+    },
+    {
+        "id": "ceaa5820ce34ebd1",
+        "type": "debug",
+        "z": "695fe702c4a0d0d1",
+        "name": "debug 1",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 380,
+        "y": 320,
+        "wires": []
+    },
+    {
+        "id": "9e05d50f7427a749",
+        "type": "ui_button",
+        "z": "695fe702c4a0d0d1",
+        "name": "",
+        "group": "4be450debc87b2f8",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "label": "Desligar Luz Sala",
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "payload": "OFF",
+        "payloadType": "str",
+        "topic": "topic",
+        "topicType": "msg",
+        "x": 290,
+        "y": 260,
+        "wires": [
+            [
+                "b32b34cbdf225380"
+            ]
+        ]
+    },
+    {
+        "id": "16dce55806cf36d8",
+        "type": "mqtt-broker",
+        "name": "HiveMQ",
+        "broker": "broker.hivemq.com",
+        "port": 1883,
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "4be450debc87b2f8",
+        "type": "ui_group",
+        "name": "Group 1",
+        "tab": "fc04c9a468773f14",
+        "order": 1,
+        "disp": true,
+        "width": 6
+    },
+    {
+        "id": "fc04c9a468773f14",
+        "type": "ui_tab",
+        "name": "Tab 1",
+        "icon": "dashboard",
+        "order": 1
+    },
+    {
+        "id": "e12a3e3fe5bfc7ef",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-dashboard": "3.6.6"
+        }
+    }
+]
